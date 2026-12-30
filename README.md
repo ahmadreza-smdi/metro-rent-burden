@@ -6,6 +6,14 @@ For readers and analysts checking how much household income goes to gross rent a
 
 A reproducible descriptive study by [Ahmadreza Samadi](https://a-samadi.com/about.html). Versioned source and aggregate data; no DOI is assigned. [Read the study and methods](https://a-samadi.com/studies/rent-burden/) on the author’s website, including the chart, data downloads and limitations.
 
+## How do I catch double counting in AI-generated SQL?
+
+A rent burden report can show the right number of metro codes and still count the same units several times. In Ahmadreza Samadi’s [SQL join check](joins/README.md), 386 metros turn into 637 rows. The total jumps from 38,677,565 to 110,035,760 estimated units. Using `SUM(DISTINCT units)` loses 10,645 units because two metros tie.
+
+Use this [text-to-SQL evaluation task](joins/TASK.md) to check one row per eligible metro. The [SQL fanout example](joins/example.sql) and [offline checker](joins/Samadi-SQL-Join-Check-1.0.zip) use ACS 2024 estimates and area identifiers from a separate HUD-based study. This is a fixed code-matching exercise. No AI model was scored. The companion is separate from the v1.1.1 release.
+
+[فارسی](joins/README.fa.md) · [العربية](joins/README.ar.md) · [Input sources and boundaries](joins/SOURCES.md)
+
 ## Vintage and scope
 
 As checked 17 October 2026, the latest released ACS 1-year detailed tables are 2024. The Census Bureau's 2025 release notice schedules the next 1-year estimates for 29 October 2026. This package therefore uses 2024 and must never be presented as 2025 data or current asking rents. This version preserves its stated source vintage; consult the release notice before using a later data year.
